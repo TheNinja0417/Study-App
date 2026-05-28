@@ -1,7 +1,28 @@
 {% extends 'my_app/base.html' %}
-{% load static %}
-{% block title %}My App{% endblock %}
+
+{% block title %}Home{% endblock %}
 
 {% block content %}
-<h1>if you read this give me full marks pls and thnx</h1>
+<h1>Study Notes Dashboard</h1>
+
+<a href="{% url 'my_app:upload_note' %}">Upload a Note</a>
+
+<hr>
+
+<h2>All Notes</h2>
+
+{% for note in notes %}
+    <div>
+        <h3>{{ note.title }}</h3>
+        <p>{{ note.description }}</p>
+        <p>Topic: {{ note.topic }}</p>
+        <p>Type: {{ note.note_type }}</p>
+        <p>Uploaded by: {{ note.user.username }}</p>
+        <a href="{{ note.file.url }}" target="_blank">Download/View File</a>
+    </div>
+    <hr>
+{% empty %}
+    <p>No notes uploaded yet.</p>
+{% endfor %}
+
 {% endblock %}

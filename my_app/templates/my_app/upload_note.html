@@ -1,0 +1,16 @@
+{% extends 'my_app/base.html' %}
+
+{% block title %}Upload Note{% endblock %}
+
+{% block content %}
+<h1>Upload Study Note</h1>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit">Upload Note</button>
+</form>
+
+<a href="{% url 'my_app:home' %}">Back to Home</a>
+{% endblock %}
