@@ -19,7 +19,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
+# SECURITY WARNING: keep tahe secret key used in production secret!
 SECRET_KEY = 'django-insecure-v6q1l4y69abx@mibxfv+wh$4$-yi7qdv=y$3b*c0gnsuu8mk6h'
 
 # SECURITY WARNING: don't run with debug turned on in production!
@@ -123,3 +123,6 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+LOGIN_URL = 'users:login'
+LOGIN_REDIRECT_URL = 'my_app:home'
+LOGOUT_REDIRECT_URL = 'users:login'

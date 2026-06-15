@@ -9,14 +9,18 @@ from .forms import UserRegistrationForm, EmailAuthenticationForm
 def login_view(request):
     if request.method == "POST":
         form = EmailAuthenticationForm(request, data=request.POST)
+
         if form.is_valid():
             user = form.get_user()
             login(request, user)
             return redirect('my_app:home')
-    else:
-        form = EmailAuthenticationForm(request)
-    return render(request, 'users/login.html', {'form': form})
+        else:
+            print(form.errors)  # shows the error in the terminal
 
+    else:
+        form = EmailAuthenticationForm()
+
+    return render(request, 'users/login.html', {'form': form})
 def register(request):
     if request.method == "POST":
         form = UserRegistrationForm(request.POST)
